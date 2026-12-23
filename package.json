@@ -4,10 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently --kill-others --names api,vite \"node --env-file-if-exists=.env.local api-server.js\" \"vite\"",
     "build": "vite build",
-    "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "lint": "eslint src api-server.js --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "start": "node --env-file-if-exists=.env.local api-server.js",
+    "preview": "npm run build && npm start"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^1.9.5",
@@ -18,14 +19,15 @@
   "devDependencies": {
     "@types/react": "^18.0.37",
     "@types/react-dom": "^18.0.11",
-    "@vitejs/plugin-react": "^4.0.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "autoprefixer": "^10.4.14",
+    "concurrently": "^10.1.0",
     "eslint": "^8.38.0",
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.3.4",
     "postcss": "^8.4.24",
     "tailwindcss": "^3.3.2",
-    "vite": "^4.3.9"
+    "vite": "^8.4.5"
   }
 }

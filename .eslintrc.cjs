@@ -8,6 +8,12 @@ module.exports = {
   ],
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
   settings: { react: { version: '18.2' } },
+  overrides: [
+    {
+      files: ['api-server.js'],
+      env: { browser: false, node: true },
+    },
+  ],
   plugins: ['react-refresh'],
   rules: {
     'react-refresh/only-export-components': 'warn',

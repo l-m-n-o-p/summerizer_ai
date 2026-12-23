@@ -2,85 +2,144 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 
-  Note: The styles for this gradient grid background is heavily inspired by the creator of this amazing site (https://dub.sh) – all credits go to them! 
-*/
-
 .main {
-  width: 100vw;
-  min-height: 100vh;
   position: fixed;
+  inset: 0;
   display: flex;
   justify-content: center;
-  padding: 120px 24px 160px 24px;
+  overflow: hidden;
   pointer-events: none;
+  background: #fcfbf8;
 }
 
 .main:before {
-  background: radial-gradient(circle, rgba(2, 0, 36, 0) 0, #fafafa 100%);
   position: absolute;
+  inset: 0;
   content: "";
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  top: 0;
+  background:
+    radial-gradient(ellipse 62% 46% at 50% 14%, rgba(255, 231, 197, 0.38), transparent 72%),
+    linear-gradient(180deg, #fcfbf8 0%, #fff 56%, #fbf9f6 100%);
 }
 
 .main:after {
+  position: absolute;
+  inset: 0;
   content: "";
   background-image: url("/src/assets/grid.svg");
-  z-index: 1;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  opacity: 0.4;
-  filter: invert(1);
+  opacity: 0.14;
 }
 
 .gradient {
-  height: fit-content;
-  z-index: 3;
-  width: 100%;
-  max-width: 640px;
-  background-image: radial-gradient(
-      at 27% 37%,
-      hsla(215, 98%, 61%, 1) 0px,
-      transparent 0%
-    ),
-    radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 1) 0px, transparent 50%),
-    radial-gradient(at 52% 99%, hsla(354, 98%, 61%, 1) 0px, transparent 50%),
-    radial-gradient(at 10% 29%, hsla(256, 96%, 67%, 1) 0px, transparent 50%),
-    radial-gradient(at 97% 96%, hsla(38, 60%, 74%, 1) 0px, transparent 50%),
-    radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 1) 0px, transparent 50%),
-    radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 1) 0px, transparent 50%);
   position: absolute;
-  content: "";
-  width: 100%;
-  height: 100%;
-  filter: blur(100px) saturate(150%);
-  top: 80px;
-  opacity: 0.15;
+  top: 8%;
+  left: 18%;
+  width: 64%;
+  height: 82%;
+  background-image:
+    radial-gradient(ellipse at 24% 20%, rgba(251, 146, 60, 0.2), transparent 48%),
+    radial-gradient(ellipse at 82% 22%, rgba(34, 211, 238, 0.12), transparent 48%),
+    radial-gradient(ellipse at 58% 84%, rgba(168, 85, 247, 0.12), transparent 52%);
+  filter: blur(76px);
+  opacity: 0.58;
 }
-
-@media screen and (max-width: 640px) {
-  .main {
-    padding: 0;
-  }
-}
-
-/* Tailwind Styles */
 
 .app {
-  @apply relative z-10 flex justify-center items-center flex-col max-w-7xl mx-auto sm:px-16 px-6;
+  @apply relative z-10 min-h-screen w-full;
 }
 
-.black_btn {
-  @apply rounded-full border border-black bg-black py-1.5 px-5 text-sm text-white transition-all hover:bg-white hover:text-black;
+.demo_layout {
+  @apply flex min-h-screen w-full;
+}
+
+.history_sidebar {
+  @apply sticky top-0 flex h-screen shrink-0 flex-col border-r border-gray-200/70 bg-white/60 px-2 py-3 backdrop-blur-xl transition-[width] duration-200;
+  width: 68px;
+}
+
+.history_sidebar.is-expanded {
+  width: 284px;
+  @apply px-3;
+}
+
+.sidebar_header {
+  @apply flex h-11 shrink-0 items-center gap-3;
+}
+
+.sidebar_toggle {
+  @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-gray-700 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300;
+}
+
+.sidebar_toggle img {
+  @apply h-5 w-5;
+}
+
+.sidebar_header strong {
+  @apply whitespace-nowrap text-sm font-semibold text-gray-800;
+}
+
+.sidebar_content {
+  @apply mt-5 min-h-0 flex-1 overflow-hidden;
+}
+
+.sidebar_heading {
+  @apply mb-2 flex items-center justify-between px-2 text-xs font-semibold uppercase tracking-wider text-gray-500;
+}
+
+.sidebar_count {
+  @apply rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-500;
+}
+
+.sidebar_history_list {
+  @apply flex max-h-[calc(100vh-100px)] flex-col gap-1 overflow-y-auto;
+}
+
+.sidebar_history_item {
+  @apply flex min-w-0 items-center gap-1 rounded-xl p-1 transition hover:bg-white/80;
+}
+
+.sidebar_article_select {
+  @apply flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-orange-300;
+}
+
+.sidebar_copy_btn {
+  @apply h-8 w-8 border-transparent bg-transparent opacity-0;
+}
+
+.sidebar_history_item:hover .sidebar_copy_btn,
+.sidebar_copy_btn:focus-visible {
+  @apply border-gray-200 bg-white opacity-100;
+}
+
+.history_empty {
+  @apply px-2 text-sm leading-6 text-gray-500;
+}
+
+.workspace {
+  @apply flex min-w-0 flex-1 justify-center;
+}
+
+.workspace_content {
+  @apply flex w-full max-w-7xl flex-col items-center px-6 sm:px-12 lg:px-16;
+}
+
+.brand_logo {
+  width: 144px;
+  height: 58px;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+
+.hero_eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full border border-amber-200/80 bg-white/75 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-amber-900 shadow-sm backdrop-blur;
+}
+
+.hero_eyebrow_dot {
+  @apply h-2 w-2 rounded-full bg-orange-500;
 }
 
 .head_text {
-  @apply mt-5 text-5xl font-extrabold leading-[1.15] text-black sm:text-6xl text-center;
+  @apply mt-5 text-5xl font-extrabold leading-[1.08] tracking-tight text-gray-950 sm:text-6xl text-center;
 }
 
 .orange_gradient {
@@ -88,29 +147,191 @@
 }
 
 .desc {
-  @apply mt-5 text-lg text-gray-600 sm:text-xl text-center max-w-2xl;
+  @apply mt-5 max-w-xl text-base leading-7 text-gray-600 sm:text-lg text-center;
+}
+
+.demo_section {
+  @apply mt-10 mb-20 w-full max-w-2xl;
+}
+
+.search_panel {
+  @apply rounded-2xl border border-white/80 bg-white/75 p-3 shadow-[0_18px_50px_-32px_rgba(15,23,42,0.3)] backdrop-blur-xl sm:p-4;
+}
+
+.search_form {
+  @apply relative flex w-full items-center;
+}
+
+.search_icon {
+  @apply pointer-events-none absolute left-4 z-10 w-5 opacity-60;
 }
 
 .url_input {
-  @apply block w-full rounded-md border border-gray-200 bg-white py-2.5 pl-10 pr-12 text-sm shadow-lg font-satoshi font-medium focus:border-black focus:outline-none focus:ring-0;
+  @apply block h-14 w-full rounded-xl border border-gray-200 bg-white py-3 pl-12 pr-36 text-sm font-medium text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 hover:border-gray-300 focus:border-orange-400 focus:ring-4 focus:ring-orange-100 disabled:cursor-wait disabled:bg-gray-50;
 }
 
 .submit_btn {
-  @apply hover:border-gray-700 hover:text-gray-700 absolute inset-y-0 right-0 my-1.5 mr-1.5 flex w-10 items-center justify-center rounded border border-gray-200 font-sans text-sm font-medium text-gray-400;
+  @apply absolute right-1.5 top-1.5 inline-flex h-11 items-center gap-2 rounded-lg bg-gray-900 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:cursor-wait disabled:bg-gray-500;
 }
 
-.link_card {
-  @apply p-3 flex justify-start items-center flex-row bg-white border border-gray-200 gap-3 rounded-lg cursor-pointer;
+.submit_btn img {
+  @apply h-4 w-4;
+}
+
+.search_hint {
+  @apply mt-2.5 px-1 text-xs text-gray-500;
+}
+
+.history_favicon {
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber-100 to-orange-100 text-sm font-bold text-orange-700;
+}
+
+.history_text {
+  @apply flex min-w-0 flex-col gap-0.5;
+}
+
+.history_title {
+  @apply truncate text-sm font-semibold text-gray-800;
+}
+
+.history_url {
+  @apply truncate text-xs text-gray-500;
 }
 
 .copy_btn {
-  @apply w-7 h-7 rounded-full bg-white/10 shadow-[inset_10px_-50px_94px_0_rgb(199,199,199,0.2)] backdrop-blur flex justify-center items-center cursor-pointer;
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white transition hover:border-orange-200 hover:bg-orange-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300;
 }
 
-.blue_gradient {
-  @apply font-black bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent;
+.copy_btn img,
+.copy_summary_btn img {
+  @apply h-4 w-4 object-contain;
 }
 
-.summary_box {
-  @apply rounded-xl border border-gray-200 bg-white/20 shadow-[inset_10px_-50px_94px_0_rgb(199,199,199,0.2)] backdrop-blur p-4;
+.result_area {
+  @apply mt-6 w-full;
+}
+
+.result_card {
+  @apply overflow-hidden rounded-2xl border border-gray-200/90 bg-white/90 p-5 shadow-[0_20px_55px_-36px_rgba(15,23,42,0.35)] backdrop-blur sm:p-7;
+  scroll-margin-top: 2rem;
+}
+
+.result_header {
+  @apply flex flex-col gap-4 border-b border-gray-100 pb-5 sm:flex-row sm:items-start sm:justify-between;
+}
+
+.result_title_block {
+  @apply min-w-0;
+}
+
+.result_kicker {
+  @apply mb-1 text-xs font-bold uppercase tracking-[0.14em] text-orange-600;
+}
+
+.result_title_block h2 {
+  @apply break-words text-xl font-bold leading-snug text-gray-900 sm:text-2xl;
+}
+
+.source_link {
+  @apply mt-2 inline-flex items-center gap-1 text-sm font-medium text-gray-500 transition hover:text-orange-700;
+}
+
+.source_link img {
+  @apply h-4 w-4;
+}
+
+.copy_summary_btn {
+  @apply inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition hover:border-orange-200 hover:bg-orange-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300;
+}
+
+.summary_points {
+  @apply mt-2 flex flex-col gap-1;
+}
+
+.summary_points li {
+  @apply flex items-start gap-3 rounded-lg px-2 py-3 text-sm leading-6 text-gray-700 transition hover:bg-orange-50/50 sm:text-base;
+}
+
+.summary_bullet {
+  @apply mt-2 h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-orange-500 to-amber-400;
+}
+
+.status_card,
+.error_card {
+  @apply flex items-center gap-3 rounded-2xl border bg-white/90 p-4 shadow-sm;
+}
+
+.status_card {
+  @apply border-orange-100 text-gray-700;
+}
+
+.status_card strong,
+.error_card strong {
+  @apply block text-sm font-semibold;
+}
+
+.status_card small,
+.error_card small {
+  @apply mt-0.5 block text-xs font-normal text-gray-500;
+}
+
+.loading_spinner {
+  @apply h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-orange-100 border-t-orange-500;
+}
+
+.error_card {
+  @apply border-red-100 text-gray-800;
+}
+
+.error_mark {
+  @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-50 font-bold text-red-600;
+}
+
+@media (max-width: 768px) {
+  .history_sidebar {
+    @apply fixed left-0 top-0 z-30 w-14 px-1.5;
+  }
+
+  .history_sidebar.is-expanded {
+    width: min(284px, calc(100vw - 56px));
+    @apply px-2 shadow-2xl;
+  }
+
+  .workspace {
+    @apply ml-14;
+  }
+
+  .workspace_content {
+    @apply px-4;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand_logo {
+    width: 120px;
+    height: 48px;
+  }
+
+  .sidebar_copy_btn {
+    @apply opacity-100;
+  }
+
+  .url_input {
+    @apply pr-28 text-xs;
+  }
+
+  .submit_btn {
+    @apply gap-1 px-3 text-xs;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

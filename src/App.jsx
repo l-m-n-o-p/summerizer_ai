@@ -1,4 +1,3 @@
-import Hero from "./components/Hero";
 import Demo from "./components/Demo";
 
 import "./App.css";
@@ -11,7 +10,6 @@ const App = () => {
       </div>
 
       <div className='app'>
-        <Hero />
         <Demo />
       </div>
     </main>
