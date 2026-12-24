@@ -2,8 +2,8 @@ import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
+import { summarizeArticle } from './server/summarize.js';
 
-const rapidApiHost = 'news-article-data-extract-and-summarization1.p.rapidapi.com';
 const port = Number(process.env.PORT || 3001);
 const distDirectory = resolve('dist');
 const contentTypes = {
@@ -46,44 +46,17 @@ async function readJson(request) {
 }
 
 async function summarize(request, response) {
-    const apiKey = process.env.RAPID_API_ARTICLE_KEY;
-    if (!apiKey) {
-        sendJson(response, 500, { error: 'The server is missing RAPID_API_ARTICLE_KEY.' });
-        return;
-    }
-
     let articleUrl;
     try {
         ({ articleUrl } = await readJson(request));
-        const parsedUrl = new URL(articleUrl);
-        if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
-            throw new Error('The article URL must use HTTP or HTTPS.');
-        }
     } catch (error) {
         sendJson(response, error.status || 400, { error: error.message || 'A valid articleUrl is required.' });
         return;
     }
 
-    try {
-        const upstream = await fetch(`https://${rapidApiHost}/extract/`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-RapidAPI-Key': apiKey,
-                'X-RapidAPI-Host': rapidApiHost,
-            },
-            body: JSON.stringify({ url: articleUrl }),
-            signal: AbortSignal.timeout(45000),
-        });
-
-        response.writeHead(upstream.status, {
-            'Content-Type': upstream.headers.get('content-type') || 'application/json; charset=utf-8',
-        });
-        response.end(await upstream.text());
-    } catch (error) {
-        console.error('Article API request failed:', error.message);
-        sendJson(response, 502, { error: 'Could not reach the article summarization service.' });
-    }
+    const result = await summarizeArticle(articleUrl);
+    response.writeHead(result.status, Object.fromEntries(result.headers));
+    response.end(await result.text());
 }
 
 async function serveApp(request, response, pathname) {
