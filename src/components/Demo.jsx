@@ -134,6 +134,18 @@ const Demo = () => {
   const formattedSummary = formatSummary(article.summary);
   const summaryTitle = article.title || 'Key takeaways';
   const summaryText = formatSummaryForCopy(summaryTitle, formattedSummary);
+  const copyParagraphSelection = (event) => {
+    const selection = window.getSelection();
+    if (!selection || !event.currentTarget.contains(selection.anchorNode) ||
+        !event.currentTarget.contains(selection.focusNode)) return;
+    const selectedText = selection.toString().trim();
+    if (!selectedText) return;
+    event.clipboardData.setData('text/plain', formatSummaryForCopy(summaryTitle, {
+      type: 'paragraph',
+      items: [selectedText],
+    }));
+    event.preventDefault();
+  };
   const scrollToSummary = () => {
     window.requestAnimationFrame(() => {
       summaryRef.current?.scrollIntoView({
@@ -366,7 +378,7 @@ const Demo = () => {
                 ))}
               </ul>
             ) : (
-              <div className="summary_paragraphs">
+              <div className="summary_paragraphs" onCopy={copyParagraphSelection}>
                 {formattedSummary.items.map((paragraph, index) => (
                   <p key={`${index}-${paragraph}`}>{paragraph}</p>
                 ))}
