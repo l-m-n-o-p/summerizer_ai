@@ -7,10 +7,10 @@ export const articleApi = createApi({
     }),
     endpoints: (builder) => ({
         getSummary: builder.query({
-            query: ({ articleUrl }) => ({
-                url: 'summarize',
+            query: ({ articleUrl, document }) => ({
+                url: document ? 'summarize-document' : 'summarize',
                 method: 'POST',
-                body: { articleUrl },
+                body: document || { articleUrl },
             }),
             transformResponse: (response) => ({
                 ...response,

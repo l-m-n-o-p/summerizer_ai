@@ -12,12 +12,12 @@ const Hero = () => {
         A clearer read, in seconds
       </p>
       <h1 className="head_text">
-        Summarize Articles with <br className="max-md:hidden" />
+        Summarize Articles &amp; Documents with <br className="max-md:hidden" />
         <span className="orange_gradient">Summer-ai-zer</span>
       </h1>
       <h2 className="desc">
-        Turn long articles into clear, skimmable takeaways. Paste a link to get
-        started.
+        Turn articles and documents into clear, skimmable takeaways. Paste a
+        link or upload a file to get started.
       </h2>
     </header>
   );

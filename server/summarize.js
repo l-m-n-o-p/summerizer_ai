@@ -5,7 +5,6 @@ export async function summarizeArticle(articleUrl) {
     if (!apiKey) {
         return Response.json({ error: 'The server is missing RAPID_API_ARTICLE_KEY.' }, { status: 500 });
     }
-
     try {
         const parsedUrl = new URL(articleUrl);
         if (!['http:', 'https:'].includes(parsedUrl.protocol)) {

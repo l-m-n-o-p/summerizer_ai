@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
-import { summarizeArticle } from './server/summarize.js';
+import { handleApiRequest } from './server/http.js';
 
 const port = Number(process.env.PORT || 3001);
 const distDirectory = resolve('dist');
@@ -20,43 +20,6 @@ const contentTypes = {
 function sendJson(response, status, data) {
     response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
     response.end(JSON.stringify(data));
-}
-
-async function readJson(request) {
-    const chunks = [];
-    let size = 0;
-
-    for await (const chunk of request) {
-        size += chunk.length;
-        if (size > 16 * 1024) {
-            const error = new Error('Request body is too large.');
-            error.status = 413;
-            throw error;
-        }
-        chunks.push(chunk);
-    }
-
-    try {
-        return JSON.parse(Buffer.concat(chunks).toString('utf8'));
-    } catch {
-        const error = new Error('Request body must be valid JSON.');
-        error.status = 400;
-        throw error;
-    }
-}
-
-async function summarize(request, response) {
-    let articleUrl;
-    try {
-        ({ articleUrl } = await readJson(request));
-    } catch (error) {
-        sendJson(response, error.status || 400, { error: error.message || 'A valid articleUrl is required.' });
-        return;
-    }
-
-    const result = await summarizeArticle(articleUrl);
-    response.writeHead(result.status, Object.fromEntries(result.headers));
-    response.end(await result.text());
 }
 
 async function serveApp(request, response, pathname) {
@@ -105,23 +68,8 @@ async function serveApp(request, response, pathname) {
 }
 
 const server = createServer(async (request, response) => {
+    if (await handleApiRequest(request, response)) return;
     const requestUrl = new URL(request.url || '/', 'http://localhost');
-
-    if (requestUrl.pathname === '/api/summarize') {
-        if (request.method !== 'POST') {
-            response.writeHead(405, { Allow: 'POST' });
-            response.end();
-            return;
-        }
-        await summarize(request, response);
-        return;
-    }
-
-    if (requestUrl.pathname.startsWith('/api/')) {
-        sendJson(response, 404, { error: 'API route not found.' });
-        return;
-    }
-
     await serveApp(request, response, requestUrl.pathname);
 });
 

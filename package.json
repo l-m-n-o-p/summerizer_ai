@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently --kill-others --names api,vite \"node --env-file-if-exists=.env.local api-server.js\" \"vite\"",
+    "dev": "vite",
     "build": "vite build",
     "lint": "eslint src api-server.js --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "start": "node --env-file-if-exists=.env.local api-server.js",
@@ -12,9 +12,11 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^1.9.5",
+    "pdf-parse": "^2.4.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-redux": "^8.1.1"
+    "react-redux": "^8.1.1",
+    "word-extractor": "^1.0.4"
   },
   "devDependencies": {
     "@types/react": "^18.0.37",
